@@ -1,0 +1,138 @@
+/* Bestsellers page: four product cards in a row, same size */
+
+body {
+  background-color: #F3EEFB;
+}
+
+main {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 3.5rem 5vw 4rem;
+  box-sizing: border-box;
+}
+
+.eyebrow {
+  margin: 0 0 0.75rem;
+  color: #5B2ED0;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+}
+
+main > h1 {
+  margin: 0 0 0.75rem;
+  color: #2D1B4E;
+  font-size: clamp(2.25rem, 4.5vw, 3.25rem);
+  line-height: 1.1;
+}
+
+.intro {
+  margin: 0 0 2.5rem;
+  color: #6F6A7D;
+  font-size: 1.1rem;
+}
+
+.product-grid {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: stretch;
+  gap: 1.25rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.product-grid > li {
+  display: flex;
+  flex: 0 0 calc(25% - 0.95rem);
+  min-width: 0;
+}
+
+.product-grid article {
+  display: flex;
+  flex-direction: column;
+  flex: 1 1 auto;
+  width: 100%;
+  position: relative;
+  background-color: #FFFFFF;
+  border-radius: 1.25rem;
+  overflow: hidden;
+  padding-bottom: 1rem;
+  box-shadow: 0 6px 18px rgba(45, 27, 78, 0.06);
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.product-grid article:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 12px 28px rgba(45, 27, 78, 0.12);
+}
+
+.product-grid article > a {
+  display: block;
+  color: #1E1433;
+  text-decoration: none;
+}
+
+.product-grid img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1 / 1;
+  object-fit: cover;
+  background-color: #F3EEFB;
+}
+
+.product-grid h2 {
+  margin: 0.9rem 1rem 0.2rem;
+  color: #1E1433;
+  font-size: 1.1rem;
+  font-weight: 700;
+}
+
+.product-grid article > p:not(.price) {
+  margin: 0.9rem 1rem 0;
+  color: #6F6A7D;
+  font-size: 0.85rem;
+}
+
+.product-grid .price {
+  margin: 0.2rem 1rem 0;
+  color: #4B5FD6;
+  font-size: 1.2rem;
+  font-weight: 700;
+}
+
+.product-grid button {
+  align-self: flex-start;
+  margin: auto 1rem 0.5rem;
+  padding: 0.75rem 1.4rem;
+  background-color: #5B2ED0;
+  color: #FFFFFF;
+  font-weight: 700;
+  border: 0;
+  border-radius: 999px;
+  cursor: pointer;
+}
+
+.product-grid button:hover {
+  background-color: #4A22B8;
+}
+
+/* Tablets: two per row */
+@media (max-width: 1000px) {
+  .product-grid > li {
+    flex: 0 0 calc(50% - 0.625rem);
+  }
+}
+
+/* Phones: one per row */
+@media (max-width: 600px) {
+  main {
+    padding: 2rem 1.25rem 3rem;
+  }
+
+  .product-grid > li {
+    flex: 0 0 100%;
+  }
+}

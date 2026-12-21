@@ -1,0 +1,103 @@
+/* Product page only: purple palette, two-column layout */
+
+body {
+  background-color: #FFFBF3;
+}
+
+/* Breadcrumb */
+main > nav[aria-label="Breadcrumb"] {
+  max-width: 1120px;
+  margin: 0 auto;
+  padding-top: 2rem;
+}
+
+main > nav[aria-label="Breadcrumb"] ol {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  list-style: none;
+  padding: 0;
+  margin: 0 0 1.5rem;
+  font-size: 0.9rem;
+  color: #6F6A7D;
+}
+
+main > nav[aria-label="Breadcrumb"] li + li::before {
+  content: "/";
+  margin-right: 0.5rem;
+  color: #6F6A7D;
+}
+
+main > nav[aria-label="Breadcrumb"] a {
+  color: #5B2ED0;
+  font-weight: 600;
+}
+
+main > nav[aria-label="Breadcrumb"] span {
+  color: #2D1B4E;
+  font-weight: 600;
+}
+
+/* Product card: photo left, details right */
+article[aria-labelledby="product-heading"] {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 3rem;
+  align-items: start;
+  max-width: 1120px;
+  margin: 0 auto 3rem;
+  padding: 2.5rem;
+  background-color: #FFFFFF;
+  border: 1px solid #E6DDF0;
+  border-radius: 1.75rem;
+  box-shadow: 0 10px 30px rgba(45, 27, 78, 0.06);
+}
+
+article[aria-labelledby="product-heading"] > img {
+  grid-column: 1;
+  grid-row: 1 / span 10;
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  object-fit: cover;
+  border-radius: 1.25rem;
+  background-color: #F3EEFB;
+}
+
+article[aria-labelledby="product-heading"] > *:not(img) {
+  grid-column: 2;
+  margin: 0;
+}
+
+/* Product name */
+article[aria-labelledby="product-heading"] h1 {
+  color: #2D1B4E;
+  font-size: clamp(2rem, 4vw, 2.75rem);
+  line-height: 1.1;
+  margin-bottom: 0.75rem;
+}
+
+/* Age badge */
+article[aria-labelledby="product-heading"] h1 + p {
+  display: inline-block;
+  padding: 0.35rem 0.9rem;
+  border-radius: 999px;
+  background-color: #F3EEFB;
+  color: #5B2ED0;
+  font-size: 0.85rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  margin-bottom: 1rem;
+}
+
+/* Price */
+article[aria-labelledby="product-heading"] h1 + p + p {
+  color: #4B5FD6;
+  font-size: 1.75rem;
+  font-weight: 700;
+  margin-bottom: 1rem;
+}
+
+/* Description */
+article[aria-labelledby="product-heading"] h1 + p + p + p {
+  color: #6F6A7D;
+  font-size:
